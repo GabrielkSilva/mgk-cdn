@@ -93,6 +93,8 @@ for (const file of files) {
 
 const round = (n) => Math.round((n / 1048576) * 100) / 100;
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const sizeLabel = (bytes) =>
+  bytes >= 1048576 ? `~${(bytes / 1048576).toFixed(1)} MB` : `~${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 const groups = [...tree.entries()]
   .sort((a, b) => a[0].localeCompare(b[0]))
@@ -122,71 +124,87 @@ const extraAgents = await readFile(path.join(root, "site", "AGENTS.extra.md"), "
 
 const totalBytes = items.reduce((sum, item) => sum + item.bytes, 0);
 
-await writeFile(
-  path.join(outDir, "manifest.json"),
-  JSON.stringify(
-    {
-      base_url: BASE_URL,
-      asset_root: `${BASE_URL}/${ASSET_PREFIX}/`,
-      generated_at: new Date().toISOString(),
-      total_files: items.length,
-      total_mb: round(totalBytes),
-      groups: groups.map(({ name, files, mb, types }) => ({ name, files, mb, types })),
-      items,
-    },
-    null,
-    0,
-  ),
+const manifestText = JSON.stringify(
+  {
+    base_url: BASE_URL,
+    asset_root: `${BASE_URL}/${ASSET_PREFIX}/`,
+    generated_at: new Date().toISOString(),
+    total_files: items.length,
+    total_mb: round(totalBytes),
+    groups: groups.map(({ name, files, mb, types }) => ({ name, files, mb, types })),
+    items,
+  },
+  null,
+  0,
 );
+await writeFile(path.join(outDir, "manifest.json"), manifestText);
+const manifestBytes = Buffer.byteLength(manifestText);
 
-await writeFile(
-  path.join(outDir, "index.json"),
-  JSON.stringify(
-    {
-      base_url: BASE_URL,
-      asset_root: `${BASE_URL}/${ASSET_PREFIX}/`,
-      generated_at: new Date().toISOString(),
-      total_files: items.length,
-      total_mb: round(totalBytes),
-      entry_points: {
-        manifest: `${BASE_URL}/manifest.json`,
-        agents: `${BASE_URL}/AGENTS.md`,
-        llms_txt: `${BASE_URL}/llms.txt`,
-        category_index_pattern: `${BASE_URL}/index/<group>/<category>.json`,
-      },
-      groups,
+const overviewText = JSON.stringify(
+  {
+    base_url: BASE_URL,
+    asset_root: `${BASE_URL}/${ASSET_PREFIX}/`,
+    generated_at: new Date().toISOString(),
+    total_files: items.length,
+    total_mb: round(totalBytes),
+    entry_points: {
+      manifest: `${BASE_URL}/manifest.json`,
+      agents: `${BASE_URL}/AGENTS.md`,
+      llms_txt: `${BASE_URL}/llms.txt`,
+      category_index_pattern: `${BASE_URL}/index/<group>/<category>.json`,
     },
-    null,
-    2,
-  ),
+    groups,
+  },
+  null,
+  2,
 );
+await writeFile(path.join(outDir, "index.json"), overviewText);
+const overviewBytes = Buffer.byteLength(overviewText);
+
+const groupIndexBytes = [];
+const categoryIndexBytes = [];
 
 for (const group of groups) {
   const groupItems = items.filter((item) => item.group === group.name);
   const groupSlug = slug(group.name);
   await mkdir(path.join(outDir, "index", groupSlug), { recursive: true });
-  await writeFile(
-    path.join(outDir, "index", `${groupSlug}.json`),
-    JSON.stringify({ base_url: BASE_URL, group: group.name, files: groupItems.length, items: groupItems }, null, 0),
+  const groupText = JSON.stringify(
+    { base_url: BASE_URL, group: group.name, files: groupItems.length, items: groupItems },
+    null,
+    0,
   );
+  await writeFile(path.join(outDir, "index", `${groupSlug}.json`), groupText);
+  groupIndexBytes.push(Buffer.byteLength(groupText));
   for (const category of group.categories) {
     const categoryItems = groupItems.filter((item) => item.category === category.name);
-    await writeFile(
-      path.join(outDir, "index", groupSlug, `${slug(category.name)}.json`),
-      JSON.stringify(
-        {
-          base_url: BASE_URL,
-          group: group.name,
-          category: category.name,
-          files: categoryItems.length,
-          items: categoryItems,
-        },
-        null,
-        0,
-      ),
+    const categoryText = JSON.stringify(
+      {
+        base_url: BASE_URL,
+        group: group.name,
+        category: category.name,
+        files: categoryItems.length,
+        items: categoryItems,
+      },
+      null,
+      0,
     );
+    await writeFile(path.join(outDir, "index", groupSlug, `${slug(category.name)}.json`), categoryText);
+    categoryIndexBytes.push(Buffer.byteLength(categoryText));
   }
 }
+
+const plainSize = (bytes) =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+const rangeLabel = (values) => {
+  if (!values.length) return "n/a";
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return min === max ? `~${plainSize(min)}` : `~${plainSize(min)}-${plainSize(max)}`;
+};
+const categoryIndexRange = rangeLabel(categoryIndexBytes);
+const groupIndexRange = rangeLabel(groupIndexBytes);
+const overviewSize = sizeLabel(overviewBytes);
+const manifestSize = sizeLabel(manifestBytes);
 
 await writeFile(path.join(outDir, "robots.txt"), "User-agent: *\nDisallow: /\n");
 
@@ -226,9 +244,9 @@ Instructions for LLM agents and automated tools consuming this asset library.
 
 ## What this is
 
-A static CDN of game art assets (2D icons today; 3D models, audio, fonts and other
-formats may be added later). Served by GitHub Pages. No API, no auth, no server logic.
-Every file under \`/assets/\` is a real, directly fetchable resource.
+A static CDN of game assets (2D icons, 3D models, audio and fonts). Served by GitHub
+Pages. No API, no auth, no server logic. Every file under \`/assets/\` is a real,
+directly fetchable resource.
 
 - Base URL: ${BASE_URL}
 - Asset root: ${BASE_URL}/assets/
@@ -240,15 +258,15 @@ Every file under \`/assets/\` is a real, directly fetchable resource.
 
 | URL | Typical size | Purpose |
 |---|---|---|
-| \`${BASE_URL}/\` | ~2 KB | Same payload as \`index.json\`; convenient when an agent only knows the base URL. |
-| \`${BASE_URL}/index.json\` | ~2 KB | Group overview: names, file counts, sizes, types, categories, and the path of each index file. Start here. |
-| \`${BASE_URL}/index/<group>/<category>.json\` | 5-40 KB | Every file in one category, absolute URLs. This is the sweet spot. |
-| \`${BASE_URL}/index/<group>.json\` | 300 KB+ | Every file in one group. |
-| \`${BASE_URL}/manifest.json\` | ~2.5 MB | Complete flat index with per-file bytes, type, name, variant, size. |
+| \`${BASE_URL}/\` | ${overviewSize} | Same payload as \`index.json\`; convenient when an agent only knows the base URL. |
+| \`${BASE_URL}/index.json\` | ${overviewSize} | Group overview: names, file counts, sizes, types, categories, and the path of each index file. Start here. |
+| \`${BASE_URL}/index/<group>/<category>.json\` | ${categoryIndexRange} | Every file in one category, absolute URLs. This is the sweet spot. |
+| \`${BASE_URL}/index/<group>.json\` | ${groupIndexRange} | Every file in one group. |
+| \`${BASE_URL}/manifest.json\` | ${manifestSize} | Complete flat index with per-file bytes, type, name, variant, size. |
 | \`${BASE_URL}/llms.txt\` | ~1 KB | Summary in llmstxt.org format. |
 
-Never fetch \`manifest.json\` to answer "what exists" - read \`index.json\` (2 KB), pick a
-category, then read that one category file.
+Never fetch \`manifest.json\` to answer "what exists" - read \`index.json\` (${overviewSize}),
+pick a category, then read that one category file.
 
 ## Directory layout
 
@@ -295,8 +313,8 @@ variant and size stripped) inside a given \`group\` + \`category\`.
    Apostrophes are legal unencoded. The \`url\` field in the manifest is pre-encoded.
 2. Use \`curl -L\` or fetch directly; responses are \`200\` with \`access-control-allow-origin: *\`.
 3. GitHub Pages serves files with correct \`Content-Type\` for images. \`.glb\`, \`.gltf\`,
-   \`.fbx\`, \`.ogg\` and similar may be served as \`application/octet-stream\` - set the
-   type yourself when consuming them.
+   \`.bin\`, \`.ogg\`, \`.ttf\` and similar may be served as \`application/octet-stream\` -
+   set the type yourself when consuming them.
 4. Cache headers are short. Re-fetch the manifest if you need certainty that new files
    exist; branch content is not versioned.
 
