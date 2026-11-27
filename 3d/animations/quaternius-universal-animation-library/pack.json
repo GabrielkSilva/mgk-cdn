@@ -1,0 +1,13 @@
+{
+  "slug": "quaternius-universal-animation-library",
+  "name": "Quaternius Universal Animation Library",
+  "type": "3d",
+  "category": "animations",
+  "author": "Quaternius",
+  "source": "https://quaternius.com",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 3,
+  "bytes": 3908520,
+  "notes": "Standard rig with animation clips. \"-rm\" file has root motion baked into every animation; the other has root motion disabled."
+}

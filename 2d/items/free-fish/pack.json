@@ -1,0 +1,13 @@
+{
+  "slug": "free-fish",
+  "name": "Free Fish",
+  "type": "2d",
+  "category": "items",
+  "author": "unknown",
+  "source": "unknown",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 1,
+  "bytes": 1491,
+  "notes": "Single 48x48 sheet of fish sprites. No readme or license in source."
+}

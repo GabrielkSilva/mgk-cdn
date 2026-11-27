@@ -1,0 +1,13 @@
+{
+  "slug": "clockwork-raven-winter-village",
+  "name": "Raven Fantasy - Winter Village",
+  "type": "2d",
+  "category": "tilesets",
+  "author": "Clockwork Raven Studios",
+  "source": "Clockwork Raven Studios (store page not recorded in source)",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 7,
+  "bytes": 87708,
+  "notes": "Paid pack, store license not included in source. all-tileset = same art at 16/32/48/64 px grid; rpg-maker = RPG Maker MV/MZ formatted sheets (leading \"!$\" of RPG Maker single-sprite sheets dropped from file names). Skipped: Note to the Dev, IMPORT MANUAL, Palette txt. Palette: This palette belongs to Kerrie Lake, and can be found and downloaded for free here: https://lospec.com/palette-list/resurrect-64"
+}

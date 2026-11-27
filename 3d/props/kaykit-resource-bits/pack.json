@@ -1,0 +1,13 @@
+{
+  "slug": "kaykit-resource-bits",
+  "name": "KayKit Resource Bits",
+  "type": "3d",
+  "category": "props",
+  "author": "Kay Lousberg (KayKit)",
+  "source": "https://kaylousberg.itch.io/ (free KayKit pack)",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 77,
+  "bytes": 2761156,
+  "notes": "Only the gltf variant was converted (fbx, obj, fbx(unity) variants are duplicates of the same models and were skipped)."
+}

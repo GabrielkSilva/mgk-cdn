@@ -1,0 +1,13 @@
+{
+  "slug": "soltype-alata",
+  "name": "Alata Regular",
+  "type": "fonts",
+  "category": "sans",
+  "author": "Soltype",
+  "source": "https://fonts.google.com/specimen/Alata",
+  "license": "OFL-1.1",
+  "redistributable": true,
+  "files": 1,
+  "bytes": 96208,
+  "notes": "Bundled in Layer Lab pack. No license file in source; Alata is OFL-1.1 on Google Fonts (not verified from the bundled file)."
+}

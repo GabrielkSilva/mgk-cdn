@@ -1,0 +1,13 @@
+{
+  "slug": "kaykit-rpg-tools-bits",
+  "name": "KayKit RPG Tools Bits",
+  "type": "3d",
+  "category": "props",
+  "author": "Kay Lousberg (KayKit)",
+  "source": "https://kaylousberg.itch.io/ (free KayKit pack)",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 50,
+  "bytes": 1599644,
+  "notes": "Only the gltf variant was converted (fbx, obj, fbx(unity) variants are duplicates of the same models and were skipped)."
+}

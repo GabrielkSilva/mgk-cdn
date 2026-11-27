@@ -1,0 +1,13 @@
+{
+  "slug": "nathangibson-ui-soundpack",
+  "name": "Universal UI Soundpack",
+  "type": "audio",
+  "category": "ui",
+  "author": "Nathan Gibson",
+  "source": "https://nathangibson.myportfolio.com",
+  "license": "CC-BY-4.0",
+  "redistributable": true,
+  "files": 52,
+  "bytes": 970744,
+  "notes": "Attribution required: credit Nathan Gibson (https://nathangibson.myportfolio.com). Source had mp3+ogg+wav of same sounds; only the original ogg kept."
+}

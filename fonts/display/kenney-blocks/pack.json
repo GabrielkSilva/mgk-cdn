@@ -1,0 +1,13 @@
+{
+  "slug": "kenney-blocks",
+  "name": "Kenney Blocks",
+  "type": "fonts",
+  "category": "display",
+  "author": "Kenney",
+  "source": "https://kenney.nl/assets/kenney-fonts",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 1,
+  "bytes": 30704,
+  "notes": "No license file in source; Kenney fonts are published as CC0 on kenney.nl."
+}

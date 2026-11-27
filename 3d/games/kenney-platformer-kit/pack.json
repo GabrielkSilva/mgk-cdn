@@ -1,0 +1,13 @@
+{
+  "slug": "kenney-platformer-kit",
+  "name": "Kenney Platformer Kit",
+  "type": "3d",
+  "category": "games",
+  "author": "Kenney",
+  "source": "https://kenney.nl/assets",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 154,
+  "bytes": 1463621,
+  "notes": "Kenney asset; CC0, attribution not required (kenney.nl)."
+}

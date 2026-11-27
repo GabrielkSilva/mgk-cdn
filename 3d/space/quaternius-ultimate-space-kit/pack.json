@@ -1,0 +1,13 @@
+{
+  "slug": "quaternius-ultimate-space-kit",
+  "name": "Quaternius Ultimate Space Kit",
+  "type": "3d",
+  "category": "space",
+  "author": "Quaternius",
+  "source": "https://quaternius.com",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 67,
+  "bytes": 992326,
+  "notes": "Part: Environment. Animations kept where present."
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "heltonyan-pixel-combat",
+  "name": "Helton Yan Pixel Combat (Single Files)",
+  "type": "audio",
+  "category": "foley",
+  "author": "Helton Yan",
+  "source": "Unity Asset Store / itch.io",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 96,
+  "bytes": 2590045,
+  "notes": "Original 24-bit/high rate wavs; converted to Vorbis."
+}

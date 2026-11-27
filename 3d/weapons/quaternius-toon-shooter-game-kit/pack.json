@@ -1,0 +1,13 @@
+{
+  "slug": "quaternius-toon-shooter-game-kit",
+  "name": "Quaternius Toon Shooter Game Kit",
+  "type": "3d",
+  "category": "weapons",
+  "author": "Quaternius",
+  "source": "https://quaternius.com",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 17,
+  "bytes": 229062,
+  "notes": "Source folder had no license file; Quaternius publishes this kit as CC0 (confirm). Part: Guns."
+}

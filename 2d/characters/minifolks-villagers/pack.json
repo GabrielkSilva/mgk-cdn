@@ -1,0 +1,13 @@
+{
+  "slug": "minifolks-villagers",
+  "name": "Minifolks Villagers",
+  "type": "2d",
+  "category": "characters",
+  "author": "unknown (Minifolks)",
+  "source": "unknown",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 20,
+  "bytes": 19544,
+  "notes": "Pixel sprite sheets, Outline / Without Outline variants. No readme or license in source. \"MinifolksHumans (1)\" is a duplicate copy (deduped by hash)."
+}

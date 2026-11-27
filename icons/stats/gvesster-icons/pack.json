@@ -1,0 +1,13 @@
+{
+  "slug": "gvesster-icons",
+  "name": "Gvesster Icons",
+  "type": "icons",
+  "category": "stats",
+  "author": "Gvesster (Rhos)",
+  "source": "https://rhosgfx.itch.io/ (itch.io)",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 188,
+  "bytes": 5113107,
+  "notes": "Gvesster icon pack (folder name given by owner). Source thank-you note credits Rhos, Vector Gamepasses pack, https://rhosgfx.itch.io/ ; no license text in source. Nominal sizes 64/256 kept in file names (a few files are 128/512 px or trimmed). Files without a size suffix in the source are 64 px and got -64. The _THANK YOU folder (thank-you card + 8 bonus Coin Tiers) was skipped. Category: Stats."
+}

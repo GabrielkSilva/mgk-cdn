@@ -1,0 +1,13 @@
+{
+  "slug": "kaykit-space-base-bits",
+  "name": "KayKit Space Base Bits",
+  "type": "3d",
+  "category": "space",
+  "author": "Kay Lousberg (KayKit)",
+  "source": "https://kaylousberg.itch.io/ (free KayKit pack)",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 58,
+  "bytes": 1323014,
+  "notes": "Only the gltf variant was converted (fbx, obj, fbx(unity) variants are duplicates of the same models and were skipped)."
+}

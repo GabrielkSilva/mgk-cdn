@@ -1,0 +1,13 @@
+{
+  "slug": "kyrise-16x16-rpg-icons",
+  "name": "Kyrise's 16x16 RPG Icon Pack V1.3",
+  "type": "icons",
+  "category": "items",
+  "author": "Kyrise",
+  "source": "https://kyrise.itch.io/kyrises-free-16x16-rpg-icon-pack",
+  "license": "CC-BY-4.0",
+  "redistributable": true,
+  "files": 1053,
+  "bytes": 338721,
+  "notes": "Attribution required (credit Kyrise). 350 icons at 16x16, 32x32 and 48x48 (upscaled copies) plus spritesheets. sample.png (preview) skipped."
+}

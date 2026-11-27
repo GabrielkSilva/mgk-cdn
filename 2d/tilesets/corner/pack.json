@@ -1,0 +1,13 @@
+{
+  "slug": "corner",
+  "name": "Corner",
+  "type": "2d",
+  "category": "tilesets",
+  "author": "unknown",
+  "source": "unknown",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 1,
+  "bytes": 165,
+  "notes": "Single 32x32 purple rounded corner/blob sprite, no readme."
+}

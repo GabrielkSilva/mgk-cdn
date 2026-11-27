@@ -1,0 +1,13 @@
+{
+  "slug": "dharma-type-bebas-neue",
+  "name": "Bebas Neue",
+  "type": "fonts",
+  "category": "display",
+  "author": "Dharma Type",
+  "source": "https://fonts.google.com/specimen/Bebas+Neue",
+  "license": "OFL-1.1",
+  "redistributable": true,
+  "files": 1,
+  "bytes": 60576,
+  "notes": "Bundled in Fantasy Monsters Common/Fonts; license copied from its Third-Party Notices.txt."
+}

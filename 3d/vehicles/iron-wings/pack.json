@@ -1,0 +1,13 @@
+{
+  "slug": "iron-wings",
+  "name": "Iron Wings",
+  "type": "3d",
+  "category": "vehicles",
+  "author": "unknown",
+  "source": "unknown (Blender source pack)",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 10,
+  "bytes": 128876,
+  "notes": "No license txt in source (only Texture/texture_car.png). Author and license unknown; confirm before redistribution."
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "naro-rank-icons",
+  "name": "Naro Ranks Icon Pack",
+  "type": "icons",
+  "category": "ranks",
+  "author": "Naro (NarekArts)",
+  "source": "https://thecolourfulsuit.itch.io/naro-icon-pack",
+  "license": "unknown",
+  "redistributable": "unknown",
+  "files": 218,
+  "bytes": 23549411,
+  "notes": "Free pack, readme PDF states no license terms (PDF skipped). Files are 1024x1024 px (~31 MB total): oversized for UI use, kept lossless; consider generating 128/256 px derivatives. Folder name \"medalion\" kept as in source."
+}

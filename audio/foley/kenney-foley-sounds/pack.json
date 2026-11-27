@@ -1,0 +1,13 @@
+{
+  "slug": "kenney-foley-sounds",
+  "name": "Foley Sounds",
+  "type": "audio",
+  "category": "foley",
+  "author": "Kenney",
+  "source": "https://kenney.nl/assets",
+  "license": "CC0-1.0",
+  "redistributable": true,
+  "files": 85,
+  "bytes": 1200362,
+  "notes": ""
+}
