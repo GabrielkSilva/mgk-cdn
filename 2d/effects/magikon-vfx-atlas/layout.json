@@ -1,0 +1,135 @@
+{
+ "atlas": "vfx-atlas.webp",
+ "width": 1536,
+ "height": 1280,
+ "channels": "grey (gradient-mapped in the shader: dark edge, color, light, white core)",
+ "cells": {
+  "burst": {
+   "i": 0,
+   "x": 0,
+   "y": 0,
+   "size": 256
+  },
+  "ring": {
+   "i": 1,
+   "x": 256,
+   "y": 0,
+   "size": 256
+  },
+  "puff": {
+   "i": 2,
+   "x": 512,
+   "y": 0,
+   "size": 256
+  },
+  "curl": {
+   "i": 3,
+   "x": 768,
+   "y": 0,
+   "size": 256
+  },
+  "flame": {
+   "i": 4,
+   "x": 1024,
+   "y": 0,
+   "size": 256
+  },
+  "ice": {
+   "i": 5,
+   "x": 1280,
+   "y": 0,
+   "size": 256
+  },
+  "volt": {
+   "i": 6,
+   "x": 0,
+   "y": 256,
+   "size": 256
+  },
+  "splash": {
+   "i": 7,
+   "x": 256,
+   "y": 256,
+   "size": 256
+  },
+  "leaf": {
+   "i": 8,
+   "x": 512,
+   "y": 256,
+   "size": 256
+  },
+  "twinkle": {
+   "i": 9,
+   "x": 768,
+   "y": 256,
+   "size": 256
+  },
+  "soul": {
+   "i": 10,
+   "x": 1024,
+   "y": 256,
+   "size": 256
+  },
+  "orb": {
+   "i": 11,
+   "x": 1280,
+   "y": 256,
+   "size": 256
+  },
+  "glow": {
+   "i": 12,
+   "x": 0,
+   "y": 512,
+   "size": 256
+  },
+  "streak": {
+   "i": 13,
+   "x": 256,
+   "y": 512,
+   "size": 256
+  },
+  "chunk": {
+   "i": 14,
+   "x": 512,
+   "y": 512,
+   "size": 256
+  },
+  "snow": {
+   "i": 15,
+   "x": 768,
+   "y": 512,
+   "size": 256
+  },
+  "ember": {
+   "i": 16,
+   "x": 1024,
+   "y": 512,
+   "size": 256
+  },
+  "circle": {
+   "i": 17,
+   "x": 0,
+   "y": 768,
+   "size": 512
+  },
+  "crack": {
+   "i": 18,
+   "x": 512,
+   "y": 768,
+   "size": 512
+  },
+  "slash": {
+   "i": 19,
+   "x": 1024,
+   "y": 768,
+   "size": 512
+  }
+ },
+ "notes": {
+  "glow": "soft, fades instead of dissolving",
+  "streak": "points right (+x)",
+  "circle": "magic circle, ground",
+  "crack": "ground crack",
+  "slash": "crescent kept on its circle center"
+ }
+}

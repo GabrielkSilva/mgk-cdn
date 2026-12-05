@@ -1,0 +1,13 @@
+{
+  "slug": "magikon-vfx-atlas",
+  "name": "Magikon VFX atlas",
+  "type": "2d",
+  "category": "effects",
+  "author": "Magikon (owner, made with Codex image_gen)",
+  "source": "GabrielkSilva/rpg-idle-clicker-2 art/vfx",
+  "license": "Magikon original, free to use in Magikon games",
+  "redistributable": true,
+  "files": 2,
+  "bytes": 96870,
+  "notes": "20 grayscale shapes for gradient-map + dissolve VFX (@magikon/3d fx, @magikon/2d fx). layout.json: cell rects."
+}
